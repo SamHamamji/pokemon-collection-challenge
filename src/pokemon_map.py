@@ -53,5 +53,8 @@ class PokemonMap:
 
         return matrix
 
+    def get_grid_coordinates(self, index: int) -> tuple[int, int]:
+        return divmod(index, self.grid.shape[1])
+
     def __repr__(self):
         return "\n".join(" ".join(map(str, line)) for line in self.grid.tolist())  # type: ignore

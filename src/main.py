@@ -19,8 +19,9 @@ if __name__ == "__main__":
 
     adjacency_graph = src.graph.new_digraph_from_adjacency_matrix(adj_matrix)
 
-    shortest_paths = src.graph.get_shortest_paths(adjacency_graph)
-    shortest_weigths = src.graph.get_shortest_weights(adjacency_graph)
+    shortest_weigths, shortest_paths = src.graph.get_shortest_paths_weights(
+        adjacency_graph
+    )
 
     profits_matrix = src.graph.get_profits_matrix(
         pokemon_map, shortest_weigths, shortest_paths

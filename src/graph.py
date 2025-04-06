@@ -39,29 +39,24 @@ def new_digraph_from_adjacency_matrix(matrix: np.ndarray) -> nx.DiGraph:
     return graph
 
 
-def get_shortest_paths(graph: nx.DiGraph):
-    shortest_paths_raw = nx.shortest_paths.all_pairs_bellman_ford_path(graph)
-    shortest_paths: list[list[list[int]]] = [
-        [path for _, path in sorted(path_dict[1].items())]
-        for path_dict in sorted(shortest_paths_raw, key=lambda x: x[0])
-    ]
+def get_shortest_paths_weights(graph: nx.DiGraph):
+    shortest_paths_raw: list[
+        tuple[int, tuple[dict[int, float], dict[int, list[int]]]]
+    ] = sorted(nx.shortest_paths.all_pairs_dijkstra(graph), key=lambda x: x[0])
 
-    return shortest_paths
-
-
-def get_shortest_weights(graph: nx.DiGraph):
-    shortest_weights_raw = nx.shortest_paths.all_pairs_bellman_ford_path_length(graph)
     shortest_weigths = np.array(
         [
-            [weight for _, weight in sorted(source_weights.items())]
-            for _, source_weights in sorted(
-                shortest_weights_raw,
-                key=lambda x: x[0],
-            )
+            [weight for _, weight in sorted(weight_dict.items())]
+            for _, (weight_dict, _) in shortest_paths_raw
         ]
     )
 
-    return shortest_weigths
+    shortest_paths: list[list[list[int]]] = [
+        [path for _, path in sorted(path_dict.items())]
+        for _, (_, path_dict) in shortest_paths_raw
+    ]
+
+    return shortest_weigths, shortest_paths
 
 
 def get_profits_matrix(

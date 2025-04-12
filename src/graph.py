@@ -32,10 +32,10 @@ def plot(graph: nx.Graph, num_cols: int):
 def new_digraph_from_adjacency_matrix(matrix: np.ndarray) -> nx.DiGraph:
     graph = nx.DiGraph()
     for i in range(matrix.shape[0]):
-        for j in range(matrix.shape[1]):
-            if matrix[i, j] in [np.inf, -np.inf, np.nan]:
-                continue
-            graph.add_edge(i, j, weight=matrix[i, j])
+        values = matrix[i]
+        indices = np.where(np.isfinite(values))[0]
+        graph.add_edges_from([(i, j, {"weight": values[j]}) for j in indices])
+
     return graph
 
 

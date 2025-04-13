@@ -17,15 +17,15 @@ if __name__ == "__main__":
     pokemon_map = src.pokemon_map.PokemonMap(args.map)
 
     with open(args.shortest_paths, "rb") as f:
-        shortest_path_weigths, shortest_paths = pickle.load(f)
+        shortest_paths = pickle.load(f)
 
-    profits_matrix = src.graph.get_profits_matrix(
-        pokemon_map, shortest_path_weigths, shortest_paths
-    )
+    profits_matrix = src.graph.get_profits_matrix(pokemon_map, shortest_paths)
 
     max_profit = profits_matrix.max()
     argmax_profit = np.unravel_index(profits_matrix.argmax(), profits_matrix.shape)
-    argmax_profit_path = shortest_paths[argmax_profit[0]][argmax_profit[1]]
+    argmax_profit_path = src.graph.reconstruct_path(
+        argmax_profit[0].item(), argmax_profit[1].item(), shortest_paths["predecessors"]
+    )
 
     print(f"Max profit: {max_profit}")
     print(f"Argmax profit: {argmax_profit}")

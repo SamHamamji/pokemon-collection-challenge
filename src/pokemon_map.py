@@ -31,7 +31,7 @@ class PokemonMap:
 
     def get_grid_adjacency_matrix(self) -> np.ndarray:
         matrix = np.full(
-            (self.grid.size, self.grid.size), fill_value=np.inf, dtype=np.float64
+            (self.grid.size, self.grid.size), fill_value=np.nan, dtype=np.float64
         )
 
         for row in range(self.grid.shape[0]):

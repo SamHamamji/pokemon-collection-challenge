@@ -29,7 +29,7 @@ if __name__ == "__main__":
         else src.graph.get_shortest_paths_weights_dijkstra
     )
 
-    shortest_path_weigths, shortest_paths = shortest_paths_fn(adjacency_graph)
+    shortest_paths = shortest_paths_fn(adjacency_graph)
 
     if args.shortest_paths is not None:
         with open(args.shortest_paths, "wb") as f:

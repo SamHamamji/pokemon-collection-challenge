@@ -7,7 +7,7 @@ import src.graph
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--map", type=str, required=True)
-parser.add_argument("--shortest_paths", type=str, required=True)
+parser.add_argument("--shortest_paths", type=str, default=None)
 parser.add_argument(
     "--algorithm", type=str, choices=["johnson", "dijkstra"], required=True
 )
@@ -31,5 +31,6 @@ if __name__ == "__main__":
 
     shortest_path_weigths, shortest_paths = shortest_paths_fn(adjacency_graph)
 
-    with open(args.shortest_paths, "wb") as f:
-        pickle.dump((shortest_path_weigths, shortest_paths), f)
+    if args.shortest_paths is not None:
+        with open(args.shortest_paths, "wb") as f:
+            pickle.dump(shortest_paths, f)

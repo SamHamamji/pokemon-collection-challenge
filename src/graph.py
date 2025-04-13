@@ -117,14 +117,8 @@ def get_profits_matrix(
 ) -> np.ndarray:
     path_weights = shortest_paths["weights"]
     path_lengths = shortest_paths["lengths"]
-    profits = np.full(path_weights.shape, np.inf)
-    for source in range(path_weights.shape[0]):
-        for target in range(path_weights.shape[1]):
-            source_coordinates = pokemon_map.get_grid_coordinates(source)
-            source_is_1 = pokemon_map.grid[source_coordinates] == 1
-            profits[source, target] = (
-                path_lengths[source, target]
-                - path_weights[source, target]
-                - (0 if source_is_1 else 1)
-            )
+
+    profits = (
+        path_lengths - path_weights - (1 - pokemon_map.grid.flatten().reshape(-1, 1))
+    )
     return profits

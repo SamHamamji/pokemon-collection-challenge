@@ -1,11 +1,5 @@
 import argparse
 
-# import joblib
-
-import numpy as np
-
-# import networkx as nx
-
 import src.pokemon_map
 import src.graph
 

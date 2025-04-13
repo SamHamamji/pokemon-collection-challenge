@@ -85,7 +85,7 @@ def get_shortest_paths_weights_dijkstra(graph: nx.DiGraph):
         (graph.number_of_nodes(), graph.number_of_nodes()), -1, dtype=int
     )
 
-    for source, (target_weights, target_paths) in shortest_paths_raw.items():  # type: ignore
+    for source, (target_weights, target_paths) in shortest_paths_raw:
         for target, path in target_paths.items():
             shortest_path_lengths[source, target] = len(path)
             if source == target:

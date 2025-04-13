@@ -1,4 +1,17 @@
+import colorama
+
 import numpy as np
+
+colorama.init(autoreset=True)
+
+default_color_list = [
+    colorama.Back.RED,
+    colorama.Back.GREEN,
+    colorama.Back.YELLOW,
+    colorama.Back.BLUE,
+    colorama.Back.MAGENTA,
+    colorama.Back.CYAN,
+]
 
 
 class PokemonMap:
@@ -56,5 +69,24 @@ class PokemonMap:
     def get_grid_coordinates(self, index: int) -> tuple[int, int]:
         return divmod(index, self.grid.shape[1])
 
-    def __repr__(self):
-        return "\n".join(" ".join(map(str, line)) for line in self.grid.tolist())  # type: ignore
+    def __repr__(self, paths: list[list[int]] = []):
+        path_map = {}
+
+        for i, path in enumerate(paths):
+            color = default_color_list[i % len(default_color_list)]
+            for node in path:
+                coords = self.get_grid_coordinates(node)
+                path_map[coords] = color
+
+        cell_int_to_char = lambda x: "." if x == 0 else "X"
+
+        output_lines = []
+        for r, row in enumerate(self.grid):
+            line = ""
+            for c, val in enumerate(row):
+                char = cell_int_to_char(val)
+                color = path_map.get((r, c), "")
+                line += f"{color}{char}{colorama.Style.RESET_ALL}"
+            output_lines.append(line)
+
+        return "\n".join(output_lines)

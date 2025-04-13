@@ -20,6 +20,9 @@ if __name__ == "__main__":
         shortest_paths = pickle.load(f)
 
     profits_matrix = src.graph.get_profits_matrix(pokemon_map, shortest_paths)
+    profits_matrix = profits_matrix * (
+        shortest_paths["lengths"] <= pokemon_map.num_days
+    )
 
     max_profit = profits_matrix.max()
     argmax_profit = np.unravel_index(profits_matrix.argmax(), profits_matrix.shape)
@@ -31,3 +34,5 @@ if __name__ == "__main__":
     print(f"Argmax profit: {argmax_profit}")
     print(f"Path: {argmax_profit_path}")
     print(f"Path length: {len(argmax_profit_path)}")
+
+    print(pokemon_map.__repr__([argmax_profit_path]))

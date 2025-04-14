@@ -67,7 +67,9 @@ class PokemonMap:
 
         return matrix
 
-    def get_grid_coordinates(self, index: int) -> tuple[int, int]:
+    def get_grid_coordinates(self, index: int | np.number) -> tuple[int, int]:
+        if isinstance(index, np.number):
+            index = int(index)
         return divmod(index, self.grid.shape[1])
 
     def __repr__(self, paths: list[list[int]] | None = None):

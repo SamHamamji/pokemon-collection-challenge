@@ -17,22 +17,33 @@ if __name__ == "__main__":
     paths_path = f"{args.data_dir}/shortest_paths.pkl"
 
     with open(paths_path, "rb") as f:
-        shortest_paths = pickle.load(f)
+        shortest_paths: dict[str, np.ndarray] = pickle.load(f)
 
     profits_matrix = src.graph.get_profits_matrix(pokemon_map, shortest_paths)
     profits_matrix = profits_matrix * (
         shortest_paths["lengths"] <= pokemon_map.num_days
     )
 
-    max_profit = profits_matrix.max()
-    argmax_profit = np.unravel_index(profits_matrix.argmax(), profits_matrix.shape)
-    argmax_profit_path = src.graph.reconstruct_path(
-        argmax_profit[0].item(), argmax_profit[1].item(), shortest_paths["predecessors"]
+    argmax_profits = np.unravel_index(
+        profits_matrix.argsort(axis=None)[::-1][: pokemon_map.num_travellers],
+        profits_matrix.shape,
     )
+    max_profits = profits_matrix[argmax_profits]
 
-    print(f"Max profit: {max_profit}")
-    print(f"Argmax profit: {argmax_profit}")
-    print(f"Path: {argmax_profit_path}")
-    print(f"Path length: {len(argmax_profit_path)}")
+    argmax_profits_paths = []
+    for i in range(len(argmax_profits[0])):
+        argmax_profits_paths.append(
+            src.graph.reconstruct_path(
+                argmax_profits[0][i],
+                argmax_profits[1][i],
+                shortest_paths["predecessors"],
+            )
+        )
 
-    print(pokemon_map.__repr__([argmax_profit_path]))
+        source = pokemon_map.get_grid_coordinates(argmax_profits[0][i])
+        target = pokemon_map.get_grid_coordinates(argmax_profits[1][i])
+        print(
+            f"Path {i}: profit {max_profits[i]}, length {len(argmax_profits_paths[i])}, {source=}, {target=}"
+        )
+
+    print(pokemon_map.__repr__(argmax_profits_paths))

@@ -1,4 +1,5 @@
 import colorama
+import os
 
 import numpy as np
 
@@ -17,12 +18,12 @@ default_color_list = [
 class PokemonMap:
     default_num_days = 100
 
-    def __init__(self, data_path: str):
-        self.data_path = data_path
+    def __init__(self, data_dir: str):
+        self.map_file = os.path.join(data_dir, "map.txt")
         self.num_travellers, self.num_days, self.grid = self.load_data()
 
     def load_data(self):
-        with open(self.data_path, "r", encoding="utf-8") as file:
+        with open(self.map_file, "r", encoding="utf-8") as file:
             header, grid = file.read().split("\n", maxsplit=1)
 
         split_header = header.split()
@@ -69,22 +70,22 @@ class PokemonMap:
     def get_grid_coordinates(self, index: int) -> tuple[int, int]:
         return divmod(index, self.grid.shape[1])
 
-    def __repr__(self, paths: list[list[int]] = []):
-        path_map = {}
+    def __repr__(self, paths: list[list[int]] | None = None):
+        if paths is None:
+            paths = []
 
+        path_map = {}
         for i, path in enumerate(paths):
             color = default_color_list[i % len(default_color_list)]
             for node in path:
                 coords = self.get_grid_coordinates(node)
                 path_map[coords] = color
 
-        cell_int_to_char = lambda x: "." if x == 0 else "X"
-
         output_lines = []
         for r, row in enumerate(self.grid):
             line = ""
             for c, val in enumerate(row):
-                char = cell_int_to_char(val)
+                char = "." if val == 0 else "X"
                 color = path_map.get((r, c), "")
                 line += f"{color}{char}{colorama.Style.RESET_ALL}"
             output_lines.append(line)

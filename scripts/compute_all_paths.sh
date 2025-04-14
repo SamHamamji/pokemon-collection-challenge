@@ -4,9 +4,8 @@ DATA_DIR="data"
 
 ALGORITHM="dijkstra"
 
-for txt_file in "$DATA_DIR"/maps/*.txt; do
-    base_name=$(basename "$txt_file" .txt)    
-    output_file="${DATA_DIR}/paths/${base_name}.pkl"
-    echo "Processing $txt_file to $output_file"
-    python -m scripts.compute_shortest_paths --map "$txt_file" --shortest_paths "$output_file" --algorithm "$ALGORITHM"
+for txt_file in "$DATA_DIR"/*/map.txt; do
+    dir_name=$(dirname "$txt_file")
+    echo "Processing $txt_file"
+    python -m scripts.compute_shortest_paths --data_dir "$dir_name" --algorithm "$ALGORITHM"
 done

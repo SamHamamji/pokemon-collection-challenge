@@ -1,22 +1,22 @@
 import argparse
+import pickle
 
 import numpy as np
-import pickle
 
 import src.pokemon_map
 import src.graph
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--map", type=str, required=True)
-parser.add_argument("--shortest_paths", type=str, required=True)
+parser.add_argument("--data_dir", type=str, required=True)
 
 
 if __name__ == "__main__":
     args = parser.parse_args()
 
-    pokemon_map = src.pokemon_map.PokemonMap(args.map)
+    pokemon_map = src.pokemon_map.PokemonMap(args.data_dir)
+    paths_path = f"{args.data_dir}/shortest_paths.pkl"
 
-    with open(args.shortest_paths, "rb") as f:
+    with open(paths_path, "rb") as f:
         shortest_paths = pickle.load(f)
 
     profits_matrix = src.graph.get_profits_matrix(pokemon_map, shortest_paths)

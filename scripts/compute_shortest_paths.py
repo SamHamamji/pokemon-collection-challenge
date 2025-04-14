@@ -1,13 +1,11 @@
 import argparse
-
 import pickle
 
 import src.pokemon_map
 import src.graph
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--map", type=str, required=True)
-parser.add_argument("--shortest_paths", type=str, default=None)
+parser.add_argument("--data_dir", type=str, required=True)
 parser.add_argument(
     "--algorithm", type=str, choices=["johnson", "dijkstra"], required=True
 )
@@ -16,7 +14,8 @@ parser.add_argument(
 if __name__ == "__main__":
     args = parser.parse_args()
 
-    pokemon_map = src.pokemon_map.PokemonMap(args.map)
+    pokemon_map = src.pokemon_map.PokemonMap(args.data_dir)
+    paths_path = f"{args.data_dir}/shortest_paths.pkl"
 
     adj_matrix = pokemon_map.get_grid_adjacency_matrix()
     adj_matrix = 1 - adj_matrix
@@ -31,6 +30,5 @@ if __name__ == "__main__":
 
     shortest_paths = shortest_paths_fn(adjacency_graph)
 
-    if args.shortest_paths is not None:
-        with open(args.shortest_paths, "wb") as f:
-            pickle.dump(shortest_paths, f)
+    with open(paths_path, "wb") as f:
+        pickle.dump(shortest_paths, f)

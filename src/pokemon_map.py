@@ -65,6 +65,12 @@ class PokemonMap:
                         )
                         matrix[neighbor_index, adj_index] = self.grid[row, col]
 
+        epsilon = 1
+        indices = np.triu_indices_from(matrix, k=0)
+        matrix = 1 - matrix
+        matrix[indices] = np.where(matrix[indices] == 0, -epsilon, matrix[indices])
+        matrix = np.where(matrix == 0, epsilon, matrix)
+
         return matrix
 
     def get_grid_coordinates(self, index: int | np.number) -> tuple[int, int]:
@@ -72,7 +78,7 @@ class PokemonMap:
             index = int(index)
         return divmod(index, self.grid.shape[1])
 
-    def __repr__(self, paths: list[list[int]] | None = None):
+    def __repr__(self, *paths: list[int]):
         if paths is None:
             paths = []
 
@@ -93,3 +99,13 @@ class PokemonMap:
             output_lines.append(line)
 
         return "\n".join(output_lines)
+
+
+def get_collected_pokemons(pokemon_map: PokemonMap, *paths: list[int]) -> int:
+    collected_pokemons = set()
+    for path in paths:
+        for node in path:
+            if pokemon_map.grid[pokemon_map.get_grid_coordinates(node)]:
+                collected_pokemons.add(node)
+
+    return len(collected_pokemons)

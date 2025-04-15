@@ -32,18 +32,18 @@ if __name__ == "__main__":
 
     argmax_profits_paths = []
     for i in range(len(argmax_profits[0])):
-        argmax_profits_paths.append(
-            src.graph.reconstruct_path(
-                argmax_profits[0][i],
-                argmax_profits[1][i],
-                shortest_paths["predecessors"],
-            )
+        path = src.graph.reconstruct_path(
+            argmax_profits[0][i],
+            argmax_profits[1][i],
+            shortest_paths["predecessors"],
         )
+        argmax_profits_paths.append(path)
 
         source = pokemon_map.get_grid_coordinates(argmax_profits[0][i])
         target = pokemon_map.get_grid_coordinates(argmax_profits[1][i])
+        pokemons = src.pokemon_map.get_collected_pokemons(pokemon_map, path)
         print(
-            f"Path {i}: profit {max_profits[i]}, length {len(argmax_profits_paths[i])}, {source=}, {target=}"
+            f"Path {i} ({source}-->{target}): profit={max_profits[i]}, length={len(argmax_profits_paths[i])}, pokemons={pokemons}"
         )
 
-    print(pokemon_map.__repr__(argmax_profits_paths))
+    print(pokemon_map.__repr__(*argmax_profits_paths))

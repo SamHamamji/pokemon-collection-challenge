@@ -18,7 +18,6 @@ if __name__ == "__main__":
     paths_path = f"{args.data_dir}/shortest_paths.pkl"
 
     adj_matrix = pokemon_map.get_grid_adjacency_matrix()
-    adj_matrix = 1 - adj_matrix
 
     adjacency_graph = src.graph.new_digraph_from_adjacency_matrix(adj_matrix)
 

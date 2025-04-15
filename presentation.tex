@@ -1,0 +1,74 @@
+\documentclass[11pt]{beamer}
+
+\graphicspath{{assets/}{./}}
+
+\usepackage{booktabs}
+\usepackage{palatino}
+\usepackage[default]{opensans}
+\usepackage{algpseudocodex}
+\usepackage{algorithm}
+
+\usetheme{Madrid}
+\usefonttheme{default}
+\useinnertheme{circles}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}
+
+\title{CMPS 351 Optimization Project}
+\subtitle{Pokémon Collection Challenge}
+\author{Sam Hamamji}
+\institute{American University of Beirut}
+\date{\today}
+
+
+\begin{document}
+
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Problem statement}
+
+  \begin{columns}[c]
+    \begin{column}{0.65\textwidth}
+      Input:
+      \begin{itemize}
+        \item G: an M\texttimes N matrix where each cell is either X (Pokémon) or . (empty)
+        \item D: number of days
+        \item T: number of travelers
+      \end{itemize}
+
+      Output:
+      T movement paths $\{P_1,\dots,P_T\}$, each of length $\leq D$
+
+      Objective:
+      Maximize the total number of unique Pokémons caught over all travelers
+    \end{column}
+    \begin{column}{0.3\textwidth}
+      \begin{figure}
+        \includegraphics[width=0.8\linewidth]{map_example.png}
+        \caption{Sample map}
+      \end{figure}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \frametitle{Graph formulation of the problem}
+
+  \centering
+  \begin{tikzpicture}
+    \node (leftfig) at (0,0) {\includegraphics[width=3cm]{map_example.png}};
+
+    \node (rightfig) at (6,0) {\includegraphics[width=5cm]{graph.png}};
+
+    \draw[->,line width=2mm, >=stealth] (leftfig.east) -- (rightfig.west);
+  \end{tikzpicture}
+
+\end{frame}
+
+\end{document}

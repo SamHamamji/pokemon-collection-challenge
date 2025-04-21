@@ -1,7 +1,5 @@
 \documentclass[11pt]{beamer}
 
-\graphicspath{{assets/}{./}}
-
 \usepackage{booktabs}
 \usepackage{palatino}
 \usepackage[default]{opensans}
@@ -11,7 +9,10 @@
 \usetheme{Madrid}
 \usefonttheme{default}
 \useinnertheme{circles}
+\graphicspath{{assets/}{./}}
 
+
+\bibliographystyle{apalike}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{footline}
 
@@ -68,7 +69,70 @@
 
     \draw[->,line width=2mm, >=stealth] (leftfig.east) -- (rightfig.west);
   \end{tikzpicture}
+\end{frame}
 
+
+\begin{frame}
+  \frametitle{Approach 1: Reduction to SSLP (for exact solution)}
+  \begin{columns}[c]
+    \begin{column}{0.45\textwidth}
+      \includegraphics[width=\linewidth]{graph_aplp.png}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      \textbf{SSLP Definition:}\\
+      Given an \textbf{edge-weighted graph} $G = (V, E, w)$ and a \textbf{source} $s \in V$, find the \textbf{simple} path that maximizes the path weight from $s$ to any other vertex.
+
+      \vspace{1em}\pause
+
+      \textbf{Algorithm:}\\
+      Run SSLP on each vertex of the graph, add +1 to the weight of each path that starts with a Pokémon, and keep track of the maximum path weight.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Approach 1: Issues with SSLP}
+  SSLP is NP-Hard \cite{CLRS}, even on grid graphs.
+
+  \vspace{1em}
+
+  \textbf{Approximation upperbound:}\\
+  There is no polynomial-time polynomial approximation-factor algorithm for SSLP unless P=NP \cite{approximating_sslp}.
+
+  \vspace{1em}
+
+  \textbf{In other words:}\\
+  If polynomial algorithm returns value \texttt{APPR} and optimal is \texttt{OPT}, $\text{APPR} \geq \frac{1}{\alpha} \text{OPT} \implies \alpha \in NP$.
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Approach 2: Reduction to SSSP}
+
+  \begin{columns}[c]
+    \begin{column}{0.45\textwidth}
+      \includegraphics[width=\linewidth]{graph_apsp.png}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      Instead of maximizing the number of Pokémons on a path, we can minimize the number of empty cells on a path.
+
+      \vspace{1em}
+
+      \textbf{Algorithm:}\\
+      Run Dijkstra on each vertex of the graph, add +1 to the weight of each path that does not start with a Pokémon, and keep track of the minimum path weight.
+
+      \vspace{1em}
+      \textbf{Time complexity:} $O(m^2n^2\log(mn))$
+      \textbf{Space complexity:} $O(m^2n^2)$
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+\begin{frame}[allowframebreaks]
+  \frametitle{References}
+  \bibliography{references.bib}
 \end{frame}
 
 \end{document}

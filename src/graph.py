@@ -5,27 +5,42 @@ import numpy as np
 import src.pokemon_map
 
 
-def plot(graph: nx.Graph, num_cols: int):
+def plot(graph: nx.Graph, pokemon_map: src.pokemon_map.PokemonMap):
+    num_cols = pokemon_map.grid.shape[1]
     layout = {
         i: (i % num_cols, num_cols - i // num_cols)
         for i in range(graph.number_of_nodes())
     }
 
+    flattened_grid = pokemon_map.grid.flatten()
+    colored_nodes = [
+        i for i in range(graph.number_of_nodes()) if flattened_grid[i] == 1
+    ]
+
+    node_colors = [
+        "dodgerblue" if node in colored_nodes else "lightblue" for node in graph.nodes()
+    ]
+
     nx.draw(
         graph,
         pos=layout,
         with_labels=True,
-        node_size=1000,
-        arrowsize=30,
+        node_color=node_colors,
+        node_size=2000,
+        arrowsize=40,
+        font_size=20,
         arrows=True,
         connectionstyle="arc3, rad = 0.1",
     )
     nx.draw_networkx_edge_labels(
         graph,
         pos=layout,
-        edge_labels={(i, j): str(graph[i][j]["weight"]) for i, j in graph.edges()},
-        label_pos=0.7,
+        edge_labels={(i, j): str(int(graph[i][j]["weight"])) for i, j in graph.edges()},
+        label_pos=0.65,
+        bbox={"alpha": 0.0},
+        font_size=14,
     )
+    plt.tight_layout()
     plt.show()
 
 

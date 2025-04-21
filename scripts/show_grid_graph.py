@@ -15,4 +15,4 @@ if __name__ == "__main__":
 
     adjacency_graph = src.graph.new_digraph_from_adjacency_matrix(adj_matrix)
 
-    src.graph.plot(adjacency_graph, pokemon_map.grid.shape[1])
+    src.graph.plot(adjacency_graph, pokemon_map)

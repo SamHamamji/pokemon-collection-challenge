@@ -101,7 +101,7 @@ class PokemonMap:
         return "\n".join(output_lines)
 
 
-def get_collected_pokemons(pokemon_map: PokemonMap, *paths: list[int]) -> int:
+def get_profit(pokemon_map: PokemonMap, *paths: list[int]) -> int:
     collected_pokemons = set()
     for path in paths:
         for node in path:

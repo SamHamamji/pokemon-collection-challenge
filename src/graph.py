@@ -130,10 +130,28 @@ def reconstruct_path(source: int, target: int, predecessors: np.ndarray) -> list
 def get_profits_matrix(
     pokemon_map: src.pokemon_map.PokemonMap, shortest_paths: dict[str, np.ndarray]
 ) -> np.ndarray:
-    path_weights = shortest_paths["weights"]
-    path_lengths = shortest_paths["lengths"]
+    grid_size = pokemon_map.grid.size
+    flattened_grid = pokemon_map.grid.flatten()
+    path_predecessors = shortest_paths["predecessors"]
 
-    profits = (
-        path_lengths - path_weights - (1 - pokemon_map.grid.flatten().reshape(-1, 1))
-    )
+    profits = np.full((grid_size, grid_size), 0, dtype=np.int64)
+    computed_profits = np.full((grid_size, grid_size), 0, dtype=np.bool)
+    profits[np.diag_indices(grid_size, ndim=2)] = flattened_grid
+    computed_profits[np.diag_indices(grid_size, ndim=2)] = True
+
+    while not np.all(computed_profits):
+        sources, targets = np.where(~computed_profits)
+        preds = path_predecessors[sources, targets]
+
+        valid_mask = computed_profits[sources, preds]
+
+        valid_sources = sources[valid_mask]
+        valid_targets = targets[valid_mask]
+        valid_preds = preds[valid_mask]
+
+        profits[valid_sources, valid_targets] = (
+            profits[valid_sources, valid_preds] + flattened_grid[valid_targets]
+        )
+        computed_profits[valid_sources, valid_targets] = True
+
     return profits

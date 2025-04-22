@@ -36,18 +36,25 @@
 
   \begin{columns}[c]
     \begin{column}{0.65\textwidth}
-      Input:
+      \textbf{Input:}
       \begin{itemize}
         \item G: an M\texttimes N matrix where each cell is either X (Pokémon) or . (empty)
         \item D: number of days
         \item T: number of travelers
       \end{itemize}
 
-      Output:
+      \textbf{Output:}
       T movement paths $\{P_1,\dots,P_T\}$, each of length $\leq D$
 
-      Objective:
-      Maximize the total number of unique Pokémons caught over all travelers
+      \textbf{Objective:}
+      Maximize the total number of unique Pokémons caught over all paths
+
+      \vspace{1em}
+      \textbf{Transportation applications:}
+      \begin{itemize}
+        \item Path planning for speed optimization
+        \item Route optimization for coverage maximization
+      \end{itemize}
     \end{column}
     \begin{column}{0.3\textwidth}
       \begin{figure}
@@ -60,6 +67,8 @@
 
 \begin{frame}
   \frametitle{Graph formulation of the problem}
+  Define a graph where $V$ is the set of all cells in the map, and $E$ is the set of edges between adjacent cells.
+  Question: What to optimize? How to add weights to the graph?
 
   \centering
   \begin{tikzpicture}
@@ -130,7 +139,70 @@
 \end{frame}
 
 
-\begin{frame}[allowframebreaks]
+\begin{frame}
+  \frametitle{Improvement: negative edge weighting}
+  \begin{columns}[c]
+    \begin{column}{0.45\textwidth}
+      \includegraphics[width=\linewidth]{graph_apsp_johnson_3.png}
+    \end{column}
+    \begin{column}{0.55\textwidth}
+      While minimizing the number of empty cells on a path, we also want to break ties by maximizing the number of Pokémons.
+
+      \vspace{1em}
+      Approach: we can assign (tiny) negative weights to some edges that enter Pokémon nodes, as long as there is no negative cycle.
+
+      \vspace{1em}
+      We can use Johnson's algorithm instead of Dijkstra, the time complexity stays the same.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+\begin{frame}{Results}
+  \begin{table}[h!]
+    \centering
+    \fontsize{7}{10}\selectfont
+    \begin{tabular}{|c|c|c|c|c|c|c|c|}
+      \hline
+      \textbf{Name}         & \textbf{Grid size} & \textbf{T} & \textbf{D} & \shortstack{\textbf{Out of}                       \\ \textbf{Memory}} &\textbf{Time}& \shortstack{\textbf{Profit} \\ (Dijkstra)} & \shortstack{\textbf{Profit} \\ (Johnson)} \\
+      \hline
+      simple example        & $10 \times 10$     & 2          & 25         & No                          & 1.34s   & 24  & 25  \\
+      small sparse          & $20 \times 20$     & 2          & 40         & No                          & 1.39s   & 24  & 25  \\
+      medium                & $100 \times 100$   & 10         & 100        & No                          & 43m 54s & 928 & 937 \\
+      full                  & $100 \times 100$   & 10         & 100        & No                          & 46.0s   & 900 & 900 \\
+      corridor              & $100 \times 5$     & 3          & 100        & No                          & 2.08s   & 59  & 59  \\
+      big                   & $300 \times 300$   & 10         & 100        & Yes                         & 54.7s   & 404 & 404 \\
+      power law             & $300 \times 300$   & 10         & 100        & Yes                         & 58.4s   & 441 & 448 \\
+      power law sparse      & $300 \times 300$   & 10         & 100        & Yes                         & 57.7s   & 427 & 448 \\
+      power law very sparse & $300 \times 300$   & 10         & 100        & Yes                         & 52.2s   & 206 & 212 \\
+      \hline
+    \end{tabular}
+    \caption{Summary of results}
+  \end{table}
+\end{frame}
+
+
+\begin{frame}
+  \frametitle{Conclusion}
+
+  \begin{itemize}
+    \item I framed the Pokémon Collection Challenge as a graph problem in two ways:
+          \begin{enumerate}
+            \item Reduction to SSLP for exact solutions (NP hard)
+            \item Reduction to SSSP for approximations using Dijkstra and Johnson's algorithms
+          \end{enumerate}
+
+          \vspace{1em}
+
+    \item Main limitation: the space complexity of $O(m^2n^2)$.
+
+          \vspace{1em}
+    \item Possible improvement: a better mechanism for adding negative edges while avoiding negative cycles.
+  \end{itemize}
+\end{frame}
+
+
+\begin{frame}
   \frametitle{References}
   \bibliography{references.bib}
 \end{frame}

@@ -35,7 +35,7 @@ def plot(graph: nx.Graph, pokemon_map: src.pokemon_map.PokemonMap):
     nx.draw_networkx_edge_labels(
         graph,
         pos=layout,
-        edge_labels={(i, j): str(int(graph[i][j]["weight"])) for i, j in graph.edges()},
+        edge_labels={(i, j): str(graph[i][j]["weight"]) for i, j in graph.edges()},
         label_pos=0.65,
         bbox={"alpha": 0.0},
         font_size=14,

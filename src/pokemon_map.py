@@ -43,7 +43,7 @@ class PokemonMap:
     def _get_adjacency_index(self, row: int, col: int) -> int:
         return row * self.grid.shape[1] + col
 
-    def get_grid_adjacency_matrix(self) -> np.ndarray:
+    def get_grid_adjacency_matrix(self, negative_weights: bool) -> np.ndarray:
         matrix = np.full(
             (self.grid.size, self.grid.size), fill_value=np.nan, dtype=np.float64
         )
@@ -65,11 +65,13 @@ class PokemonMap:
                         )
                         matrix[neighbor_index, adj_index] = self.grid[row, col]
 
-        epsilon = 1
-        indices = np.triu_indices_from(matrix, k=0)
         matrix = 1 - matrix
-        matrix[indices] = np.where(matrix[indices] == 0, -epsilon, matrix[indices])
-        matrix = np.where(matrix == 0, epsilon, matrix)
+
+        if negative_weights:
+            epsilon = 0.001
+            indices = np.triu_indices_from(matrix, k=0)
+            matrix[indices] = np.where(matrix[indices] == 0, -epsilon, matrix[indices])
+            matrix = np.where(matrix == 0, epsilon, matrix)
 
         return matrix
 
@@ -98,7 +100,12 @@ class PokemonMap:
                 line += f"{color}{char}{colorama.Style.RESET_ALL}"
             output_lines.append(line)
 
-        return "\n".join(output_lines)
+        return "\n".join(
+            [
+                f"MxN={self.grid.shape}, T={self.num_travellers}, D={self.num_days}",
+                *output_lines,
+            ]
+        )
 
 
 def get_profit(pokemon_map: PokemonMap, *paths: list[int]) -> int:

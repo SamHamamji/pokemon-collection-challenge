@@ -11,7 +11,7 @@ if __name__ == "__main__":
 
     pokemon_map = src.pokemon_map.PokemonMap(args.data_dir)
 
-    adj_matrix = pokemon_map.get_grid_adjacency_matrix()
+    adj_matrix = pokemon_map.get_grid_adjacency_matrix(negative_weights=False)
 
     adjacency_graph = src.graph.new_digraph_from_adjacency_matrix(adj_matrix)
 

@@ -8,13 +8,16 @@ import src.graph
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--data_dir", type=str, required=True)
+parser.add_argument(
+    "--algorithm", type=str, choices=["johnson", "dijkstra"], required=True
+)
 
 
 if __name__ == "__main__":
     args = parser.parse_args()
 
     pokemon_map = src.pokemon_map.PokemonMap(args.data_dir)
-    paths_path = f"{args.data_dir}/shortest_paths.pkl"
+    paths_path = f"{args.data_dir}/shortest_paths_{args.algorithm}.pkl"
 
     with open(paths_path, "rb") as f:
         shortest_paths: dict[str, np.ndarray] = pickle.load(f)

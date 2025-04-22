@@ -68,10 +68,12 @@ class PokemonMap:
         matrix = 1 - matrix
 
         if negative_weights:
-            epsilon = 0.001
-            indices = np.triu_indices_from(matrix, k=0)
-            matrix[indices] = np.where(matrix[indices] == 0, -epsilon, matrix[indices])
-            matrix = np.where(matrix == 0, epsilon, matrix)
+            epsilon = 0.01
+            bottom_right_indices = np.triu(np.ones_like(matrix, dtype=bool), k=0)
+            pokemon_indices = matrix == 0
+
+            matrix[pokemon_indices * bottom_right_indices] = -epsilon
+            matrix[pokemon_indices * ~bottom_right_indices] = epsilon
 
         return matrix
 
